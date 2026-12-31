@@ -343,6 +343,21 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
+.article-body p:has(> img + img) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+    text-indent: 0;
+}
+
+.article-body p:has(> img + img) > img {
+    width: 100% !important;
+    max-width: 100%;
+    height: auto !important;
+    margin: 0;
+}
+
 .article-body h2 {
     font-size: 17px;
     color: #0056b3;
@@ -677,6 +692,11 @@
     .article-body {
         padding: 16px 14px;
         font-size: 14px;
+    }
+
+    .article-body p:has(> img + img) {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 
     .campus-gallery {
